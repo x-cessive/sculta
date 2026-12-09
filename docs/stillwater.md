@@ -59,3 +59,24 @@ for a missing dimension; the queen headboard height comes from the build entry.
 The CLI embeds both the manifest and definitions at compile time. After changing
 the library, rebuild the binary. Run `cargo test` to exercise every embedded piece
 through strict evaluation, named-node GLB roundtrip and lock/grid measurement.
+
+## Phase 1 validation limitation on Gigi
+
+On 12/9/2026 the unrestricted `cargo test` run aborts in the existing
+`test_seeded_extreme_argument_chains_end_valid_or_in_a_clean_error` core test.
+An isolated diagnostic reports `chain seed 253 did not finish within 20 s`, then
+Windows status `0xc0000409`. A 16 MiB Rust thread stack did not resolve it.
+The same seed and timeout were reproduced at the original revision
+`ef4024e5ae314b951fd5aa147f6e85c9084e0f64`, with no Phase 1 changes checked out:
+
+```powershell
+$env:SCULTA_FUZZ_FIRST = '253'
+$env:SCULTA_FUZZ_CHAINS = '1'
+$env:SCULTA_FUZZ_TRACE = '1'
+cargo test -p sculta-core --test fuzz_invariants test_seeded_extreme_argument_chains_end_valid_or_in_a_clean_error -- --nocapture
+```
+
+Those variables narrow a **diagnostic**, not an acceptance run. Clear them for
+the normal suite. The library/CLI tests pass, but the full-suite Phase 1 gate
+remains open until the baseline fuzz timeout is resolved. No core algorithm,
+test threshold, seed count, or skip was committed to hide this failure.
