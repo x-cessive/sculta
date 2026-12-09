@@ -122,6 +122,12 @@ fn verdict(size: [f64; 3], locked: [f64; 3]) -> (bool, bool) {
 }
 
 fn execute(args: &[String]) -> Result<bool, String> {
+    if args
+        .first()
+        .is_some_and(|a| a == "damage" || a == "frame" || a == "frame-lint")
+    {
+        return phase3(args);
+    }
     let catalogue: Vec<Value> = serde_json::from_str(CATALOGUE).map_err(|e| e.to_string())?;
     if args == ["list"] {
         super::write_stdout_line(CATALOGUE);
@@ -242,6 +248,157 @@ fn execute(args: &[String]) -> Result<bool, String> {
         )
         .map_err(|e| e.to_string())?;
     }
+    super::write_stdout_line(&text);
+    Ok(passed)
+}
+
+// Additive operators: load named intact nodes; never edit the input asset.
+fn phase3(args: &[String]) -> Result<bool, String> {
+    if args[0] == "frame-lint" {
+        if args.len() != 3 {
+            return Err("usage: stillwater frame-lint SIZE-ID INPUT.glb".into());
+        }
+        let frames: Vec<Value> =
+            serde_json::from_str(include_str!("../../../library/stillwater/frames.json"))
+                .map_err(|e| e.to_string())?;
+        let entry = frames
+            .iter()
+            .find(|e| e["name"] == args[1])
+            .ok_or("unknown frame")?;
+        let locked = [
+            entry["width_m"].as_f64().ok_or("width")?,
+            0.03,
+            entry["height_m"].as_f64().ok_or("height")?,
+        ];
+        let inv =
+            MeshInvariants::compute(&Scene::new().load_asset_mesh_with_opts(&args[2], Some(true))?);
+        let passed = verdict(inv.size, locked).0;
+        super::write_stdout_line(&json!({"size_lock_verdict":if passed {"PASS"} else {"FAIL"},"measured_m":inv.size,"locked_m":locked,"tolerance_m":TOLERANCE}).to_string());
+        return Ok(passed);
+    }
+    let mut scene = Scene::new();
+    let (base, operator, output, locked, source, removed) = if args[0] == "damage" {
+        if args.len() != 5 {
+            return Err("usage: stillwater damage PIECE OPERATOR BASE.glb OUTPUT.glb".into());
+        }
+        let catalogue: Vec<Value> = serde_json::from_str(CATALOGUE).map_err(|e| e.to_string())?;
+        let entry = catalogue
+            .iter()
+            .find(|e| e["name"] == args[1])
+            .ok_or("unknown base piece")?;
+        let locked = [
+            entry["size_m"][0].as_f64().ok_or("size")?,
+            entry["size_m"][1].as_f64().ok_or("size")?,
+            entry["size_m"][2].as_f64().ok_or("size")?,
+        ];
+        let input = scene.load_asset_mesh_with_opts(&args[3], Some(true))?;
+        if verdict(MeshInvariants::compute(&input).size, locked) != (true, true) {
+            return Err("base fails size lock".into());
+        }
+        let parts = scene.load_glb_parts(&args[3], Some(true))?;
+        let expected = DEFINITIONS
+            .iter()
+            .find(|(n, _)| *n == args[1])
+            .ok_or("definition")?
+            .1;
+        let mut reference = Scene::new();
+        eval_script_typed(&mut reference, Dialect::Pipe, expected).map_err(|e| e.to_string())?;
+        let mut expected_names = reference.part_names();
+        expected_names.sort();
+        let mut actual_names: Vec<_> = parts.iter().map(|(n, _)| n.clone()).collect();
+        actual_names.sort();
+        if actual_names != expected_names {
+            return Err("base must have the intact catalogue node set".into());
+        }
+        let target = match args[2].as_str() {
+            "missing-drawer"
+                if ["dresser", "chest-of-drawers", "nightstand"].contains(&args[1].as_str()) =>
+            {
+                "drawer_front_1"
+            }
+            "broken-leg" if ["dining-table", "dining-chair"].contains(&args[1].as_str()) => {
+                "leg_0_0"
+            }
+            "burnt" => "",
+            _ => return Err("operator unsupported for this piece".into()),
+        };
+        let mut removed = Vec::new();
+        for (name, mut mesh) in parts {
+            if name == target || (args[2] == "missing-drawer" && name.starts_with("drawer_box_1")) {
+                removed.push(name);
+                continue;
+            }
+            if args[2] == "burnt" {
+                for mat in &mut mesh.materials {
+                    let (name, color) = match mat.name.as_str() {
+                        "wood_dark" => ("h1_char_wood_dark", [0.13, 0.105, 0.085, 1.0]),
+                        "trim_white" => ("h1_char_trim_white", [0.16, 0.15, 0.14, 1.0]),
+                        _ => return Err(format!("no documented damage palette for {}", mat.name)),
+                    };
+                    mat.name = name.into();
+                    mat.color = color;
+                    // Operator policy, not a quoted realism rule: raise toward fully rough.
+                    mat.roughness = mat.roughness + (1.0 - mat.roughness) * 0.5;
+                }
+            }
+            scene.set_part(name, mesh).map_err(|e| e.to_string())?;
+        }
+        if !target.is_empty() && !removed.iter().any(|n| n == target) {
+            return Err("required removable node absent".into());
+        }
+        (
+            args[1].clone(),
+            args[2].clone(),
+            args[4].clone(),
+            locked,
+            json!({"base_file":args[3],"base_sha256":format!("{:x}",Sha256::digest(std::fs::read(&args[3]).map_err(|e|e.to_string())?)),"palette":"godot/materials/h1_char_wood_dark.tres; h1_char_trim_white.tres","contract":"BUILD_LOG.md:27739-27785","drawer_box":if args[2]=="missing-drawer" {"drawer_front_1 and all drawer_box_1_* nodes removed; all carcass nodes retained"} else {"unchanged"},"roughness_policy":"burnt only: r + (1-r)/2; operator policy, not a sourced rule","textures":"flat documented albedo palette only; realism texture maps not copied"}),
+            removed,
+        )
+    } else {
+        if args.len() != 3 {
+            return Err("usage: stillwater frame SIZE-ID OUTPUT.glb".into());
+        }
+        let frames: Vec<Value> =
+            serde_json::from_str(include_str!("../../../library/stillwater/frames.json"))
+                .map_err(|e| e.to_string())?;
+        let entry = frames
+            .iter()
+            .find(|e| e["name"] == args[1])
+            .ok_or("unknown standard frame size")?;
+        let w = entry["width_m"].as_f64().ok_or("width")?;
+        let h = entry["height_m"].as_f64().ok_or("height")?;
+        // Border and depth are construction choices within the documented outer W/H.
+        let b = 0.025;
+        let d = 0.03;
+        let code=format!("units(\"m\")\nleft = box({b},{d},{h},z0=0) | move({},0,0)\nright = box({b},{d},{h},z0=0) | move({},0,0)\ntop = box({},{d},{b},z0={})\nbottom = box({},{d},{b},z0=0)",-w/2.0+b/2.0,w/2.0-b/2.0,w-2.0*b,h-b,w-2.0*b);
+        eval_script_typed(&mut scene, Dialect::Pipe, &code).map_err(|e| e.to_string())?;
+        (
+            args[1].clone(),
+            "art-frame".into(),
+            args[2].clone(),
+            [w, d, h],
+            entry.clone(),
+            Vec::new(),
+        )
+    };
+    let path = Path::new(&output);
+    if path.extension().and_then(|e| e.to_str()) != Some("glb") {
+        return Err("output must be .glb".into());
+    }
+    if args[0] == "damage"
+        && std::fs::canonicalize(&args[3]).ok() == std::fs::canonicalize(path).ok()
+    {
+        return Err("output must differ from base".into());
+    }
+    scene.export_scene_path(path).map_err(|e| e.to_string())?;
+    let inv =
+        MeshInvariants::compute(&Scene::new().load_asset_mesh_with_opts(&output, Some(true))?);
+    let size_match = verdict(inv.size, locked).0;
+    // Art sizes include 0.72, 0.62, 0.79: their source sizes override furniture's 0.05 grid.
+    let passed = size_match && (operator == "art-frame" || verdict(inv.size, locked).1);
+    let receipt = json!({"schema_version":3,"operator":operator,"base_piece":base,"source":source,"removed_nodes":removed,"bounding_box_m":{"min":inv.bbox_min,"max":inv.bbox_max,"size":inv.size},"locked_size_m":locked,"size_lock_verdict":if passed {"PASS"} else {"FAIL"},"tolerance_m":TOLERANCE,"sha256":format!("{:x}",Sha256::digest(std::fs::read(path).map_err(|e|e.to_string())?)),"aspect_ratio":if operator=="art-frame" {Some(inv.size[0]/inv.size[2])} else {None}});
+    let text = serde_json::to_string_pretty(&receipt).map_err(|e| e.to_string())?;
+    std::fs::write(path.with_extension("receipt.json"), &text).map_err(|e| e.to_string())?;
     super::write_stdout_line(&text);
     Ok(passed)
 }

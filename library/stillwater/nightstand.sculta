@@ -6,3 +6,8 @@ side_right = box(0.03000000, 0.45000000, 0.56000000, z0=0.06000000) | move(0.285
 back = box(0.54000000, 0.03000000, 0.56000000, z0=0.06000000) | move(0.00000000, -0.01500000, 0) | mat("warm_oak", color=(0.60,0.37,0.18), metallic=0, roughness=0.55)
 drawer_front_1 = box(0.53000000, 0.02500000, 0.18500000, z0=0.40000000) | move(0.00000000, -0.43750000, 0) | mat("warm_oak", color=(0.60,0.37,0.18), metallic=0, roughness=0.55)
 shelf = box(0.54000000, 0.39000000, 0.02000000, z0=0.08000000) | move(0.00000000, -0.22500000, 0) | mat("warm_oak", color=(0.60,0.37,0.18), metallic=0, roughness=0.55)
+
+drawer_box_1_floor = box(0.51000000, 0.35000000, 0.01200000, z0=0.41000000) | move(0.00000000, -0.22500000, 0) | mat("warm_oak", color=(0.60,0.37,0.18), metallic=0, roughness=0.55)
+drawer_box_1_left = box(0.01200000, 0.35000000, 0.14500000, z0=0.42200000) | move(-0.24900000, -0.22500000, 0) | mat("warm_oak", color=(0.60,0.37,0.18), metallic=0, roughness=0.55)
+drawer_box_1_right = box(0.01200000, 0.35000000, 0.14500000, z0=0.42200000) | move(0.24900000, -0.22500000, 0) | mat("warm_oak", color=(0.60,0.37,0.18), metallic=0, roughness=0.55)
+drawer_box_1_back = box(0.48600000, 0.01200000, 0.14500000, z0=0.42200000) | move(0.00000000, -0.05600000, 0) | mat("warm_oak", color=(0.60,0.37,0.18), metallic=0, roughness=0.55)

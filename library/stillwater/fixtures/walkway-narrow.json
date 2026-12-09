@@ -1,0 +1,119 @@
+{
+  "room": [
+    [
+      0,
+      0
+    ],
+    [
+      4,
+      0
+    ],
+    [
+      4,
+      2
+    ],
+    [
+      0,
+      2
+    ]
+  ],
+  "pieces": [
+    {
+      "id": "dresser-1",
+      "piece": "dresser",
+      "position_m": [
+        2,
+        1.2
+      ],
+      "rotation_deg": 0
+    }
+  ],
+  "doors": [
+    {
+      "id": "west",
+      "hinge_m": [
+        0,
+        0.8
+      ],
+      "width_m": 1.2,
+      "closed_deg": 90,
+      "swing_deg": 90,
+      "stand_zone": [
+        [
+          0,
+          0.8
+        ],
+        [
+          0.4,
+          0.8
+        ],
+        [
+          0.4,
+          2
+        ],
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "east",
+      "hinge_m": [
+        4,
+        0.8
+      ],
+      "width_m": 1.2,
+      "closed_deg": 90,
+      "swing_deg": -90,
+      "stand_zone": [
+        [
+          3.6,
+          0.8
+        ],
+        [
+          4,
+          0.8
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          3.6,
+          2
+        ]
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "id": "west-east",
+      "doors": [
+        "west",
+        "east"
+      ],
+      "points_m": [
+        [
+          0,
+          1.6
+        ],
+        [
+          4,
+          1.6
+        ]
+      ],
+      "minimum_m": 0.91
+    }
+  ],
+  "layout_checks": [
+    {
+      "rule": "living-walkway",
+      "route": "west-east"
+    },
+    {
+      "rule": "work-aisle-one-cook",
+      "route": "west-east"
+    }
+  ]
+}

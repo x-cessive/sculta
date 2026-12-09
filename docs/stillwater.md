@@ -1,5 +1,72 @@
 # Stillwater locked furniture profile
 
+## Phase 3: placement, clearance, damage and art frames
+
+```powershell
+python scripts/stillwater/placement.py library/stillwater/fixtures/door-blocked.json
+python scripts/stillwater/placement.py library/stillwater/fixtures/door-clear.json
+python scripts/stillwater/placement.py library/stillwater/fixtures/walkway-narrow.json --out verdict.json
+sculta stillwater damage dresser missing-drawer intact.glb missing.glb
+sculta stillwater damage dresser burnt intact.glb burnt.glb
+sculta stillwater damage dining-chair broken-leg chair.glb broken.glb
+sculta stillwater frame homer-storm frame.glb
+sculta stillwater frame-lint homer-storm frame.glb
+python scripts/stillwater/verify_phase3.py J:/ScultaFork/phase3-evidence
+```
+
+The JSON fixtures define the scene contract: metres in XY, Z-up, convex CCW room
+and fixture/stand polygons; pieces use catalogue back-centre origins and rotations
+in degrees. Door hinge, closed angle and signed sweep describe an analytic sector
+of at most 180 degrees; leaf width defaults to the mission's 0.90 m. Tangency is
+permitted. Sector overlap is the measured radial penetration of the footprint
+clipped to the sweep wedge. Stand overlaps and pair contacts report square metres.
+Stand-zone polygons are scene-authored: no universal stance size was available.
+
+Every authored door-to-door polyline is measured continuously using cross-sections
+normal to each segment. Polygon vertices and edge crossings partition those sections
+into affine intervals, so bottlenecks are checked without a sampling grid. The
+result is capped by the two door slab widths. This checks the supplied route, not
+every possible alternative path in a room; author all required routes. Missing
+door-pair routes or stand zones give INCOMPLETE rather than a clean PASS. Contacts
+are reported separately; a fixture may deliberately touch a piece. This is a plan
+check, not a physics simulation or full accessibility certification.
+
+Numeric layout rules are sourced in `placement.py`: living target 0.91 m (§2),
+coffee walkway 0.75 m (§2.3), NKBA G6 one/two-cook work aisles 1.07/1.22 m,
+NKBA G9 dining knee depth 0.46 m. A work aisle can reference a measured door route
+or its own `points_m` polyline (without door-width caps). Knee checks take a
+horizontal XYZ `segment_m` at scene-stated height and test actual component boxes,
+including empty space under the table. The source quotes depth only; the checker
+does not certify a complete knee volume. ADA reach and numeric knee width/height
+are uncovered in the available sources. Unknown numeric rules fail input validation.
+Placement returns 0 PASS, 3 FAIL/INCOMPLETE, 2 invalid JSON scene arguments.
+
+Damage operators load named intact catalogue nodes, verify size lock, and write an
+additive GLB plus a hash receipt naming base/operator/removed nodes. They reject
+an output path resolving to the base. Drawered pieces now contain four-component
+drawer boxes within their unchanged locked external bounds. Missing-drawer removes
+front 1 plus its floor/sides/back. Broken-leg removes `leg_0_0` on table/chair.
+Burnt preserves all geometry and swaps wood/trim to the numeric albedo palette in
+the shipped `h1_char_wood_dark.tres` / `h1_char_trim_white.tres`; roughness becomes
+`r + (1-r)/2` (operator policy, not a quoted realism rule). Texture maps are not
+copied. These asset operators do not implement building-state persistence, lighting,
+collision, streaming or traversal gates from the full realism damage contract.
+Rebuild legacy Phase 1/2 assets before using missing-drawer: their box nodes did
+not exist. The operator validates node names and external bounds, not provenance
+against a trusted signed asset store; the receipt hashes the supplied base.
+
+Frame IDs and documented W/H are in `library/stillwater/frames.json`. These are
+outer presentation sizes, not native painting/image ratios. The open frame uses
+four rails, construction border 0.025 m and depth 0.03 m; no image is stretched or
+cropped. W/H stay locked, with the existing 10 µm GLB roundoff tolerance. The
+furniture 0.05 m grid does not apply to art sizes such as 0.72 or 0.79. `frame-lint`
+independently reads actual exported positions; good returns 0, bad size returns 3.
+Construction border/depth are implementation choices, not new standard sizes.
+
+Acceptance reproducer: `verify_phase3.py`, `test_placement.py`, and
+`render_phase3.py`. The latter imports the actual three GLBs, checks their bounds
+and whole-piece camera projection, then renders at a 1.60 m camera height.
+
 Build the release CLI with `cargo build --release`. From any directory:
 
 ```powershell
