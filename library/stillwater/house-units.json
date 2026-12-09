@@ -1,0 +1,23 @@
+{
+  "source": "J:/StillwaterRealism/BUILD_LOG.md; inspected 12/9/2026",
+  "policy": "Missing locked dimensions or era pattern means SKIPPED. No prototype sizes substituted.",
+  "units": [
+    {"name":"H1-classic-window","missing":["complete sash W/H/depth schedule","muntin pattern schedule"]},
+    {"name":"H1-classic-door","missing":["complete slab W/H/depth schedule"]},
+    {"name":"H2-queenanne-window","width_m":0.76,"height_m":1.68,"pattern":"muntin cross","source":"BUILD_LOG lines 1229-1231, 7816","missing":["locked sash depth and member schedule"]},
+    {"name":"H2-queenanne-front-door","width_m":0.97,"height_m":2.44,"source":"BUILD_LOG line 1229","missing":["locked slab depth"]},
+    {"name":"H3-ranch-picture-window","width_m":2.30,"pattern":"three-part picture","source":"BUILD_LOG line 1793","missing":["locked sash height and depth","member schedule"]},
+    {"name":"H3-ranch-front-door","width_m":0.91,"source":"BUILD_LOG line 1794","missing":["complete slab height/depth schedule"]},
+    {"name":"H4-split-front-door","width_m":0.91,"height_m":2.10,"source":"BUILD_LOG line 2145 (1.67 to 3.77)","missing":["locked slab depth"]},
+    {"name":"H4-split-window","missing":["complete locked sash W/H/depth schedule","muntin pattern schedule"]},
+    {"name":"H5-seventies-window","missing":["complete locked sash W/H/depth schedule","muntin pattern schedule"]},
+    {"name":"H5-seventies-door","missing":["complete slab W/H/depth schedule"]},
+    {"name":"H6-modern-window","missing":["complete locked sash W/H/depth schedule","muntin pattern schedule"]},
+    {"name":"H6-modern-door","missing":["complete slab W/H/depth schedule"]},
+    {"name":"H7-mobile-window","missing":["complete locked sash W/H/depth schedule","muntin pattern schedule"]},
+    {"name":"H7-mobile-rear-door","width_m":0.81,"height_m":1.93,"source":"BUILD_LOG furniture build 35 carry-in note","missing":["locked slab depth"]}
+  ],
+  "porch_skipped": ["posts: section/base/cap/height schedule missing", "rails and balusters: member/spacing/height schedule missing", "Queen Anne spandrels: dimensions missing", "Queen Anne brackets: dimensions missing", "Queen Anne turned-look posts: dimensions missing", "porch front deck: full dimensions missing"],
+  "available_kit": {"H2-front-steps":{"count":4,"rise_m":0.18,"tread_m":0.26,"width_m":1.30,"source":"BUILD_LOG lines 9148-9153"}},
+  "citygen": {"status":"BLOCKED","required":"J:/StillwaterRealism/models_test/citygen_study_20261206/footprints.geojson","reason":"directory and footprint file absent from local reference tree"}
+}

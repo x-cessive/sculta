@@ -85,6 +85,17 @@ fn base64_encode(input: &[u8]) -> String {
 fn tools_schema() -> Value {
     json!([
         {
+            "name": "stillwater",
+            "description": concat!("Locked Stillwater crew library. Shared CLI backend; no dimensions can override the catalogue. Library preloaded:\n", include_str!("../../../library/stillwater/catalogue.json")),
+            "inputSchema": {"type":"object","additionalProperties":false,"properties": {
+                "action":{"type":"string","enum":["list","build","lint","receipt","units","unit","stairs","stair-lint","kit-steps","draw-budget","far-shells","preview"]},
+                "piece":{"type":"string"},"path":{"type":"string"},
+                "input":{"type":"string"},
+                "era":{"type":"string"},"seed":{"type":"string"}
+            },"required":["action"]}
+        },
+
+        {
             "name": "eval",
             "description": format!("Run Sculta-Pipe (strict=true default auto-rolls back; auto-lints; out[] exports + inline PNG).\n{SPEC_PIPE}"),
             "inputSchema": {
@@ -381,6 +392,169 @@ fn handle_tool_call(scene: &mut Scene, name: &str, args: &Value) -> ToolCallResu
 
 fn handle_tool_call_result(scene: &mut Scene, name: &str, args: &Value) -> Result<ToolOk, String> {
     match name {
+        "stillwater" => {
+            let action = args["action"].as_str().ok_or("missing action")?;
+            let mut command = std::process::Command::new(
+                std::env::current_exe()
+                    .map_err(|e| e.to_string())?
+                    .with_file_name(if cfg!(windows) {
+                        "sculta.exe"
+                    } else {
+                        "sculta"
+                    }),
+            );
+            command.arg("stillwater").arg(action);
+            match action {
+                "list" | "units" => {}
+                "build" | "lint" => {
+                    let piece = args["piece"].as_str().ok_or("missing piece")?;
+                    let path = args["path"].as_str().ok_or("missing path")?;
+                    let roots = ROOTS.get().map(Vec::as_slice).unwrap_or(&[]);
+                    check_inside_roots(roots, path, "asset path")?;
+                    if action == "build" {
+                        for extension in ["png", "receipt.json"] {
+                            check_inside_roots(
+                                roots,
+                                Path::new(path)
+                                    .with_extension(extension)
+                                    .to_str()
+                                    .ok_or("non-UTF8 path")?,
+                                "companion output",
+                            )?;
+                        }
+                    }
+                    command.arg(piece).arg(path);
+                    if action == "build" {
+                        command.args([
+                            "--era",
+                            args["era"].as_str().unwrap_or("1940s"),
+                            "--seed",
+                            args["seed"].as_str().ok_or("explicit seed required")?,
+                        ]);
+                    }
+                }
+                "receipt" => {
+                    let path = args["path"].as_str().ok_or("missing receipt path")?;
+                    let roots = ROOTS.get().map(Vec::as_slice).unwrap_or(&[]);
+                    check_inside_roots(roots, path, "receipt input")?;
+                    let glb = path
+                        .strip_suffix(".receipt.json")
+                        .ok_or("expected .receipt.json")?
+                        .to_owned()
+                        + ".glb";
+                    check_inside_roots(roots, &glb, "receipt asset")?;
+                    command.arg(path);
+                }
+                "unit" | "kit-steps" | "stairs" | "stair-lint" | "draw-budget" | "far-shells"
+                | "preview" => {
+                    let roots = ROOTS.get().map(Vec::as_slice).unwrap_or(&[]);
+                    if matches!(action, "unit" | "preview") {
+                        command.arg(args["piece"].as_str().ok_or("missing piece")?);
+                    }
+                    if matches!(
+                        action,
+                        "stairs" | "stair-lint" | "draw-budget" | "far-shells"
+                    ) {
+                        let input = args["input"].as_str().ok_or("missing input")?;
+                        check_inside_roots(roots, input, "config input")?;
+                        // Check indirect asset reads too; the Python backend cannot bypass MCP roots.
+                        if action == "draw-budget" || action == "far-shells" {
+                            let config: Value = serde_json::from_str(
+                                &std::fs::read_to_string(input).map_err(|e| e.to_string())?,
+                            )
+                            .map_err(|e| e.to_string())?;
+                            let mut paths = Vec::new();
+                            if let Some(path) = config["footprints"].as_str() {
+                                paths.push(path);
+                            }
+                            if let Some(pieces) = config["pieces"].as_array() {
+                                for piece in pieces {
+                                    if let Some(path) = piece["glb"].as_str() {
+                                        paths.push(path);
+                                    }
+                                }
+                            }
+                            for path in paths {
+                                let path = Path::new(input)
+                                    .parent()
+                                    .unwrap_or(Path::new("."))
+                                    .join(path);
+                                check_inside_roots(
+                                    roots,
+                                    path.to_str().ok_or("non-UTF8 path")?,
+                                    "nested asset input",
+                                )?;
+                            }
+                        }
+                        command.arg(input);
+                    }
+                    if !matches!(action, "stair-lint" | "draw-budget") {
+                        let path = args["path"].as_str().ok_or("missing output path")?;
+                        check_inside_roots(roots, path, "output path")?;
+                        if action == "preview" {
+                            let piece = args["piece"].as_str().ok_or("missing piece")?;
+                            // Prevent a piece name from changing the preview output directory.
+                            if !piece.chars().all(|c| c.is_ascii_alphanumeric() || c == '-') {
+                                return Err("invalid piece name".into());
+                            }
+                            for name in [
+                                format!("{piece}.glb"),
+                                format!("{piece}.png"),
+                                format!("{piece}.receipt.json"),
+                                "preview-sheet.png".into(),
+                                "preview.receipt.json".into(),
+                                "blender.log".into(),
+                                "preview-1.png".into(),
+                                "preview-2.png".into(),
+                                "preview-3.png".into(),
+                            ] {
+                                check_inside_roots(
+                                    roots,
+                                    Path::new(path).join(name).to_str().ok_or("non-UTF8 path")?,
+                                    "preview output",
+                                )?;
+                            }
+                        } else {
+                            for ext in ["receipt.json", "sculta"] {
+                                check_inside_roots(
+                                    roots,
+                                    Path::new(path)
+                                        .with_extension(ext)
+                                        .to_str()
+                                        .ok_or("non-UTF8 path")?,
+                                    "companion output",
+                                )?;
+                            }
+                        }
+                        command.arg(path);
+                    }
+                    if action == "preview" {
+                        command.args([
+                            "--seed",
+                            args["seed"].as_str().ok_or("explicit seed required")?,
+                        ]);
+                    }
+                }
+                _ => return Err("unsupported Stillwater action".into()),
+            }
+            let result = command.output().map_err(|e| e.to_string())?;
+            if !result.status.success() {
+                return Err(format!(
+                    "Stillwater failed: {}{}",
+                    String::from_utf8_lossy(&result.stdout),
+                    String::from_utf8_lossy(&result.stderr)
+                ));
+            }
+            if action == "build" {
+                let path = args["path"].as_str().ok_or("missing path")?;
+                return Ok(ToolOk::text(
+                    std::fs::read_to_string(Path::new(path).with_extension("receipt.json"))
+                        .map_err(|e| e.to_string())?,
+                ));
+            }
+            Ok(ToolOk::text(String::from_utf8_lossy(&result.stdout)))
+        }
+
         "eval" => {
             let code = args
                 .get("code")

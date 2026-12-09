@@ -128,6 +128,33 @@ fn execute(args: &[String]) -> Result<bool, String> {
     {
         return phase3(args);
     }
+    if args.first().is_some_and(|a| {
+        matches!(
+            a.as_str(),
+            "far-shells"
+                | "units"
+                | "unit"
+                | "stairs"
+                | "stair-lint"
+                | "kit-steps"
+                | "draw-budget"
+                | "preview"
+                | "receipt"
+        )
+    }) {
+        let script =
+            Path::new(env!("CARGO_MANIFEST_DIR")).join("../../scripts/stillwater/phase4.py");
+        let status = std::process::Command::new("python")
+            .arg(script)
+            .args(args)
+            .status()
+            .map_err(|e| e.to_string())?;
+        return match status.code() {
+            Some(0) => Ok(true),
+            Some(3) => Ok(false),
+            _ => Err("Phase 4 command failed (see diagnostic above)".into()),
+        };
+    }
     let catalogue: Vec<Value> = serde_json::from_str(CATALOGUE).map_err(|e| e.to_string())?;
     if args == ["list"] {
         super::write_stdout_line(CATALOGUE);

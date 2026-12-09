@@ -1,0 +1,370 @@
+{
+  "budget": 100,
+  "known_calls": 319,
+  "pieces": [
+    {
+      "id": "bench_gate",
+      "materials": [
+        "material_0"
+      ],
+      "merged_group": "bench_gate",
+      "unmerged_calls": 4
+    },
+    {
+      "id": "sofa3",
+      "materials": [
+        "material_1"
+      ],
+      "merged_group": "sofa3",
+      "unmerged_calls": 1
+    },
+    {
+      "id": "coffee_table",
+      "materials": [
+        "material_2"
+      ],
+      "merged_group": "coffee_table",
+      "unmerged_calls": 8
+    },
+    {
+      "id": "side_table",
+      "materials": [
+        "material_3"
+      ],
+      "merged_group": "side_table",
+      "unmerged_calls": 8
+    },
+    {
+      "id": "armchair",
+      "materials": [
+        "material_4"
+      ],
+      "merged_group": "armchair",
+      "unmerged_calls": 1
+    },
+    {
+      "id": "fridge",
+      "materials": [
+        "material_5",
+        "material_6",
+        "material_7"
+      ],
+      "merged_group": "fridge",
+      "unmerged_calls": 23
+    },
+    {
+      "id": "range",
+      "materials": [
+        "material_5",
+        "material_6"
+      ],
+      "merged_group": "range",
+      "unmerged_calls": 20
+    },
+    {
+      "id": "counter_seg_a",
+      "materials": [
+        "material_8",
+        "material_9",
+        "material_6"
+      ],
+      "merged_group": "counter_seg_a",
+      "unmerged_calls": 23
+    },
+    {
+      "id": "dishwasher",
+      "materials": [
+        "material_5",
+        "material_6"
+      ],
+      "merged_group": "dishwasher",
+      "unmerged_calls": 20
+    },
+    {
+      "id": "counter_seg_b",
+      "materials": [
+        "material_8",
+        "material_9"
+      ],
+      "merged_group": "counter_seg_b",
+      "unmerged_calls": 9
+    },
+    {
+      "id": "wall_cabinet",
+      "materials": [
+        "material_8"
+      ],
+      "merged_group": "wall_cabinet",
+      "unmerged_calls": 6
+    },
+    {
+      "id": "pantry",
+      "materials": [
+        "material_2"
+      ],
+      "merged_group": "pantry",
+      "unmerged_calls": 9
+    },
+    {
+      "id": "table4",
+      "materials": [
+        "material_10"
+      ],
+      "merged_group": "table4",
+      "unmerged_calls": 1
+    },
+    {
+      "id": "dining_chair_s",
+      "materials": [
+        "material_11"
+      ],
+      "merged_group": "dining_chair_s",
+      "unmerged_calls": 1
+    },
+    {
+      "id": "dining_chair_w",
+      "materials": [
+        "material_11"
+      ],
+      "merged_group": "dining_chair_w",
+      "unmerged_calls": 1
+    },
+    {
+      "id": "dining_chair_e",
+      "materials": [
+        "material_11"
+      ],
+      "merged_group": "dining_chair_e",
+      "unmerged_calls": 1
+    },
+    {
+      "id": "dining_chair_spare",
+      "materials": [
+        "material_11"
+      ],
+      "merged_group": "dining_chair_spare",
+      "unmerged_calls": 1
+    },
+    {
+      "id": "safe_gate",
+      "materials": [
+        "material_6"
+      ],
+      "merged_group": "safe_gate",
+      "unmerged_calls": 10
+    },
+    {
+      "id": "closet_hang_gate",
+      "materials": [
+        "material_0",
+        "material_6"
+      ],
+      "merged_group": "closet_hang_gate",
+      "unmerged_calls": 5
+    },
+    {
+      "id": "closet_shelf_gate",
+      "materials": [
+        "material_0"
+      ],
+      "merged_group": "closet_shelf_gate",
+      "unmerged_calls": 8
+    },
+    {
+      "id": "bed2_queen",
+      "materials": [
+        "material_12",
+        "material_13",
+        "material_14"
+      ],
+      "merged_group": "bed2_queen",
+      "unmerged_calls": 5
+    },
+    {
+      "id": "bed2_nightstand_l",
+      "materials": [
+        "material_0",
+        "material_6"
+      ],
+      "merged_group": "bed2_nightstand_l",
+      "unmerged_calls": 13
+    },
+    {
+      "id": "bed2_nightstand_r",
+      "materials": [
+        "material_0",
+        "material_6"
+      ],
+      "merged_group": "bed2_nightstand_r",
+      "unmerged_calls": 13
+    },
+    {
+      "id": "bed2_dresser",
+      "materials": [
+        "material_15"
+      ],
+      "merged_group": "bed2_dresser",
+      "unmerged_calls": 1
+    },
+    {
+      "id": "bed2_wardrobe",
+      "materials": [
+        "material_0",
+        "material_6"
+      ],
+      "merged_group": "bed2_wardrobe",
+      "unmerged_calls": 11
+    },
+    {
+      "id": "bed2_bookshelf",
+      "materials": [
+        "material_3"
+      ],
+      "merged_group": "bed2_bookshelf",
+      "unmerged_calls": 8
+    },
+    {
+      "id": "bed2_desk",
+      "materials": [
+        "material_0"
+      ],
+      "merged_group": "bed2_desk",
+      "unmerged_calls": 19
+    },
+    {
+      "id": "bed2_chair",
+      "materials": [
+        "material_6",
+        "material_16"
+      ],
+      "merged_group": "bed2_chair",
+      "unmerged_calls": 13
+    },
+    {
+      "id": "bed1_full",
+      "materials": [
+        "material_17",
+        "material_13",
+        "material_18"
+      ],
+      "merged_group": "bed1_full",
+      "unmerged_calls": 5
+    },
+    {
+      "id": "bed1_dresser",
+      "materials": [
+        "material_15"
+      ],
+      "merged_group": "bed1_dresser",
+      "unmerged_calls": 1
+    },
+    {
+      "id": "bath_tub",
+      "materials": [
+        "material_19",
+        "material_6"
+      ],
+      "merged_group": "bath_tub",
+      "unmerged_calls": 18
+    },
+    {
+      "id": "bath_toilet",
+      "materials": [
+        "material_19",
+        "material_6"
+      ],
+      "merged_group": "bath_toilet",
+      "unmerged_calls": 9
+    },
+    {
+      "id": "bath_vanity",
+      "materials": [
+        "material_3",
+        "material_9",
+        "material_20",
+        "material_6"
+      ],
+      "merged_group": "bath_vanity",
+      "unmerged_calls": 20
+    },
+    {
+      "id": "bath_medcab",
+      "materials": [
+        "material_3",
+        "material_7"
+      ],
+      "merged_group": "bath_medcab",
+      "unmerged_calls": 9
+    },
+    {
+      "id": "art_vangogh_wheatfield",
+      "materials": [
+        "material_21",
+        "material_22"
+      ],
+      "merged_group": "art_vangogh_wheatfield",
+      "unmerged_calls": 2
+    },
+    {
+      "id": "art_hokusai_greatwave",
+      "materials": [
+        "material_23",
+        "material_24"
+      ],
+      "merged_group": "art_hokusai_greatwave",
+      "unmerged_calls": 2
+    },
+    {
+      "id": "art_cezanne_stilllife",
+      "materials": [
+        "material_25",
+        "material_26"
+      ],
+      "merged_group": "art_cezanne_stilllife",
+      "unmerged_calls": 2
+    },
+    {
+      "id": "art_homer_storm",
+      "materials": [
+        "material_27",
+        "material_28"
+      ],
+      "merged_group": "art_homer_storm",
+      "unmerged_calls": 2
+    },
+    {
+      "id": "art_owi_victorygarden",
+      "materials": [
+        "material_29",
+        "material_30"
+      ],
+      "merged_group": "art_owi_victorygarden",
+      "unmerged_calls": 2
+    },
+    {
+      "id": "art_palmer_aircraftworker",
+      "materials": [
+        "material_31",
+        "material_32"
+      ],
+      "merged_group": "art_palmer_aircraftworker",
+      "unmerged_calls": 2
+    },
+    {
+      "id": "art_hiroshige_shower",
+      "materials": [
+        "material_33",
+        "material_34"
+      ],
+      "merged_group": "art_hiroshige_shower",
+      "unmerged_calls": 2
+    }
+  ],
+  "source": "Read-only StillwaterRealism godot/dress1_main.gd + main.gd selected furniture builders and 14 original painted/art GLBs; extracted by scripts/stillwater/classic_budget_probe.py",
+  "source_builder_sha256": {
+    "main.gd": "ab7bee24ee6d93c179b11ed3512a9af9605c13bcab22f63895ce8d078cfc266e",
+    "phasec_main.gd": "62c0585152ced0f77cd1aa1e8c4cd876e054bf16b3ded0cbba7ee0598a1f00de",
+    "dress1_main.gd": "13005b1f08f8450163fa1ad742a7552d3f5b82b2e0e04d4d4ca604e6fa7da4b2"
+  },
+  "profile_assumption": "Each placed piece is one planned merged group; this fixture does not assert the current Classic was merged per piece."
+}

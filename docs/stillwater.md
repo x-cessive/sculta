@@ -1,5 +1,109 @@
 # Stillwater locked furniture profile
 
+## Phase 4 — crew tools, budgets and previews; source-gated house work
+
+This phase is **partial**. The local reference copy lacks the CityGen footprint
+plan and complete sash/slab and porch member size schedules. Missing sizes are
+listed in `library/stillwater/house-units.json`; `unit` returns SKIPPED (exit 3)
+and writes no guessed geometry. It is a source gate, not a completed unit builder.
+The Queen Anne window W/H 0.76/1.68 and front door W/H 0.97/2.44 are recorded;
+their missing depths/member schedules have not been manufactured from other sizes.
+
+```powershell
+sculta stillwater units
+sculta stillwater unit H2-queenanne-window window.glb
+sculta stillwater stairs straight.json straight.glb
+sculta stillwater stair-lint straight.glb
+sculta stillwater kit-steps porch-steps.glb
+sculta stillwater draw-budget library/stillwater/fixtures/classic-budget.json
+sculta stillwater preview dresser preview-folder --seed phase4-proof
+sculta stillwater receipt preview-folder/dresser.receipt.json
+sculta stillwater far-shells pilot-config.json block.glb
+python scripts/stillwater/verify_phase4.py J:/ScultaFork/phase4-evidence
+```
+
+Phase 4 Python routes require the source checkout, Python 3, and the release CLI
+at `target/release/sculta.exe`. `preview` accepts `--blender PATH`; its default is
+the owner's installed Blender 4.2.14. Native builds produce the fork renderer's
+PNG, then Blender imports the same GLB and renders three 600-pixel frames and a
+1800 × 600 sheet. Every camera stays at 1.6 m; automatic distances retain at least
+6% image margin around the entire piece. Inspect the sheet visually as well as
+checking the projection receipt. It is an asset proof, not an in-engine house shot.
+
+Stair input fields: `floor_height_m`, integer `risers`, `tread_m`, `width_m`,
+`shape` (`straight` or `L`), and `railing_present`. H2's recorded proof uses
+3.40 m / 18 risers, 0.254 m treads, 1.00 m width. H2 quotes maximum riser 0.197 m
+and minimum tread 0.254 m; H4's widening entry quotes minimum width 0.91 m.
+No lower riser bound, upper tread bound or guard member sizes are invented.
+`stairs` exports only tread solids and (for L) a landing; it returns INCOMPLETE
+(exit 3) because it has no sourced railing members. It always records rail absence,
+even if input claimed otherwise. `stair-lint` accepts a JSON input contract or a
+GLB; GLB mode measures actual step bounds and actual named rail presence with the
+10 µm roundoff tolerance. JSON PASS is not a geometric railing proof. Landing
+width/depth use the stated flight width; no independent landing compliance rule
+is asserted. The final floor slab is external to the generated tread solids.
+
+`kit-steps` builds only H2's four recorded 1.30 m wide, 0.18 m rise, 0.26 m run
+front steps; read-back lock is 1.30 × 1.04 × 0.72 m. It does not build the missing
+porch deck/posts/rails/Queen Anne trim, or assert those parts are complete.
+
+Draw-budget input is `{ "budget": 100, "pieces": [...] }`. Each unique piece
+`id` supplies either a GLB path or explicit nonempty material identity strings in
+`materials`. `merged_group` declares a planned merge group. Without it, GLB mesh
+nodes remain separate groups, including each placed instance. One unique material
+identity per group costs one call. Missing material data is INCOMPLETE, never a
+zero-cost PASS. Over budget returns FAIL (exit 3). Texture-bearing GLB materials
+remain scoped to their source file; equal names alone never establish identity.
+No shadow/depth/multipass or renderer overhead is estimated. Merge declarations
+are estimates and do not merge the placed scene or certify frame performance.
+
+The committed Classic fixture has 34 furniture placements + 7 art = 41 pieces.
+An isolated Godot 4.7.2 harness copies selected builders and original GLBs, retains
+procedural material identity but omits their texture payloads, and reconstructs
+319 unmerged mesh/surface calls, agreeing with BUILD_LOG's final census. A proposed
+per-piece merge estimates 70 calls: difference -249 versus 319. Budget 100 passes;
+budget 69 fails. This difference is a profile/merge assumption, not a measured
+optimization of the real house. Reproduce the harness using
+`classic_budget_probe.py REFERENCE OUTPUT`, import/run that scratch project in
+Godot, then lint its `classic-pieces.json`. Reference files/caches are not touched.
+
+The engine MCP server advertises a `stillwater` tool with its seven-piece catalogue
+embedded in the tool description. Its actions cover list/build/lint/receipt, units,
+stairs/stair-lint, kit-steps, draw-budget, preview and far-shells. It launches the
+sibling `sculta` binary with separate arguments; builds require an explicit seed
+and return the actual CLI receipt. The scene's freeform eval state is independent
+of catalogue builds. Existing `--root` boundaries also check asset/companion output
+paths and nested draw-list/footprint reads. Configure all crew clients with the
+same local `target/release/sculta-mcp.exe`, not upstream npm's different library.
+
+```json
+{"mcpServers":{"stillwater":{"command":"J:/ScultaFork/repo/target/release/sculta-mcp.exe","args":["--root","J:/ScultaFork"]}}}
+```
+
+`verify_phase4.py` opens a real stdio MCP client, initializes, lists the library,
+builds/lints a dresser and verifies its receipt, compares that receipt with a CLI
+build, and confirms root rejection and missing-seed rejection. Both builds use
+`dresser.glb` in separate directories because receipts intentionally record the
+output basename. It also compares complete GLB and receipt bytes for all seven
+pieces from two explicit `phase4-proof` / `1940s` runs. No seed/UV/size override or
+GLB canonicalization is used to force equality.
+
+`far-shells` is implemented and tested only on an explicitly synthetic software
+fixture; the actual 839-lot pilot remains BLOCKED because `footprints.geojson` is
+absent. Its JSON config requires `footprints`, `coordinate_units: "metres"`,
+`block_property`, `block_value`, positive `height_m`, `height_source`, `era`, `seed`.
+It refuses lon/lat, missing blocks, malformed rings and MultiPolygon lot ambiguity.
+Each lot's actual Polygon (including holes) is extruded with engine `extrude2d`;
+the block is unioned into one exported mesh with one shared flat seeded Phase 2
+palette colour, and recentered with the projected origin in the receipt. Independent
+GLB read-back welds positions to 1 µm and checks closed edge incidence and connected
+shell count against the lot count. Adjoining lots that union into fewer shells fail
+that census. No production footprint/block render is claimed from the fixture.
+
+Verification keeps the known upstream exclusion explicit:
+`cargo test -- --skip test_seeded_extreme_argument_chains_end_valid_or_in_a_clean_error`.
+Seed 253 was not chased and no test was weakened.
+
 ## Phase 3: placement, clearance, damage and art frames
 
 ```powershell
