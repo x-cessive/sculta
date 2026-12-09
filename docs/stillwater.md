@@ -80,3 +80,130 @@ Those variables narrow a **diagnostic**, not an acceptance run. Clear them for
 the normal suite. The library/CLI tests pass, but the full-suite Phase 1 gate
 remains open until the baseline fuzz timeout is resolved. No core algorithm,
 test threshold, seed count, or skip was committed to hide this failure.
+
+## Phase 2 look layer (12/9/2026)
+
+Phase 2 supersedes the Phase 1 uniform-material description above. Dimensions and
+geometry definitions remain the locked Phase 1 catalogue; no dimension option exists.
+Each look changes part finish assignment, palette and surface roughness only. No
+new fit/placement or historical-art approval is implied.
+
+```powershell
+sculta stillwater build dresser dresser.glb --era 1950s --seed H3-230
+python scripts/stillwater/look_lint.py dresser.glb
+python scripts/stillwater/verify.py J:/ScultaFork/phase2-evidence
+python -m unittest discover -s scripts/stillwater -p 'test_*.py' -v
+```
+
+The native build defaults to era `1940s`, seed `H1-default` for compatibility with
+the Phase 1 command. All look inputs are embedded in the binary; rebuild after
+changing `eras.json`. Invalid eras/options fail. Standalone native `lint` remains
+the original size-only check; `look_lint.py` is the independent exported UV/material
+check. The automated verifier requires BOTH checks for every export and exits 3
+on any failed gate. It writes `verification.json`, GLBs, previews and receipts.
+
+### Era provenance and scope
+
+| Era | House | Wada combination | Palette (display sRGB hex) | Wood roughness |
+|---|---|---|---|---|
+| 1940s | H1 (provisional decade, flag F1) | 318 | 7C5B34, 093A36, 202726 | 0.68 |
+| 1950s | H3 | 230 | BEDCCE, 98C79F, FD6C3F | 0.48 |
+| 1960s | H4 | 328 | A42D14, 1A8279, F97D2D | 0.42 |
+| 1970s | H5 | 310 | 756615, E5AA74, EAE4C3 | 0.60 |
+| late-century | H7 (1980s pads/1970s form, flag F2) | 292 | F0E3AD, BFAE8F, E8B475 | 0.52 |
+| modern | H6 (1990s–today span, flag F3) | 139 | B8BABE, A1A9CD, 1E1A1A | 0.30 |
+
+Source: read-only `J:/StillwaterRealism/BUILD_LOG.md`, ERA VARIANTS LAYER,
+lines 13670–13707, and the H1/H3/H4/H5/H6/H7 Wada wear-pass entries at
+lines 7657, 7953, 8126, 8257, 8438 and 8624. The separate research catalogue,
+COLOR_RULES and FURNITURE_STANDARDS files referenced there are absent from the
+local reference tree. We preserve the explicit log values rather than invent
+missing catalogue data. H1 uses the three hex values actually quoted in the log;
+the fourth member is named but not hex-specified there. These are furniture
+palette selections from recorded house combinations; exterior role assignments
+(such as H3's front-door-only exterior accent) are not house furniture rules.
+The six-era mission excludes Queen Anne (H2), which the log lists as a seventh era.
+This is one look per requested era, 7 × 6 = 42 exports; it does not implement the
+older seven-era/six-kinds-per-era programme or its hand sweep.
+
+### Seeded house colours and receipts
+
+SHA-256 over the UTF-8 JSON array `["stillwater-colour-v1",seed,era,piece]` picks
+body and accent independently using digest bytes 0 and 1 modulo palette length.
+Part names containing `front`, `panel` or `seat` use accent; other wood uses body.
+Plinth and rail parts use fixed trim. Each piece has its own digest; nothing forces
+a matching set. Collisions between finite palettes are possible and legitimate;
+this does not promise a unique scheme for every possible seed. Selection is
+independent of iteration order, platform RNG and the output directory.
+
+Schema 2 retains Phase 1 receipt fields and adds era, house seed, algorithm,
+rolled body/accent sRGB, Wada ID, UV target, resolution and tolerance. Receipts
+contain no timestamps or absolute output path. The verifier builds two seven-piece
+house rolls in separate directories with identical filenames and compares complete
+parsed receipts and hashes of canonical aggregate JSON. Identical seed/era/piece
+and binary produce identical receipt bytes, including the GLB hash.
+
+### UV density lock
+
+Every native library build explicitly appends `unwrap()` to each part definition.
+Generated chart orientation is retained, then each planar face is normalized to
+**0.5 UV units/metre**, meaning **512 px/metre at 1024 × 1024**. This one target
+applies to the entire library and every era, including trim coordinates. All face
+corner pairs are checked during build; nonfinite or distorted density fails the
+build. Repeated/overlapping UVs are intentional for tiling materials; this is not
+a unique bake atlas. A 2K replacement must be resampled to 1K or change its texture
+mapping scale to retain the specified density. Dimensions remain in metres.
+
+The independent checker reads actual GLB POSITION, TEXCOORD_0, indices and composed
+node transforms. Per-triangle area density is `1024*sqrt(UV area/world area)`;
+every triangle edge is also checked to catch anisotropic stretching. **Tolerance
+is ±1%**, not an average across parts that can hide an outlier. Missing UVs,
+degenerate charts and nonfinite measurements fail. Changing object scale after
+export requires another lint. The build receipt's density fields are the intended
+contract; `verification.json` holds independently measured exported evidence.
+
+### Material naming and flat trim contract
+
+Slot keys follow the realism material resource basenames: `wood_dark` and
+`trim_white`, with no piece/era suffixes. Palette tint is a factor, not a new key.
+The engine carries factors only: Phase 2 GLBs embed **zero images**. Texture binding
+is a downstream Blender stage; no imaginary engine image-slot support is assumed.
+
+All `trim_white` slots are ruled flat opaque display sRGB
+**(0.9293, 0.9116, 0.8672)**, metallic **0**, roughness **0.6**. This Phase 2 rule
+uses the trim-paint mean documented in the reference log, held fixed across eras;
+it deliberately supersedes the reference tree's textured trim implementation for
+these fork builds. The checker fails trim colour/factor drift, ANY recursively
+nested texture reference on trim (including extensions), and unknown material
+keys. Do not bind normal, AO, albedo or any other image to trim in Blender.
+
+### Materialize stage
+
+Fetch/build the MIT tool from <https://github.com/maikramer/Materialize-CLI> outside
+this source checkout, then run (Pillow is the only additional Python dependency):
+
+```powershell
+python scripts/stillwater/texture_stage.py --source J:/StillwaterRealism/godot/textures/wood_floor_diff_2k.jpg --materialize J:/ScultaFork/Materialize-CLI/target/release/materialize-cli.exe --blender J:/Programs/Blender-4.2.14/blender-4.2.14-windows-x64/blender.exe --glb J:/ScultaFork/phase2-evidence/dresser-1940s.glb --output J:/ScultaFork
+```
+
+The stage resamples a copy to 1024, runs Materialize, converts its smoothness to
+roughness by exact 8-bit `255 - smoothness`, preserves normal/metallic/AO outputs,
+and records source/map SHA-256. Blender binds five image nodes on wood only
+(diffuse × AO, tangent normal, roughness, metallic), with repeat sampling on the
+exported metric UVs. The wood proof uses the diffuse image colour without palette
+tint to show the generated set clearly. Trim keeps its imported flat factors.
+The render uses a perspective camera at 1.60 m eye height; projected original
+bounds must lie inside the frame with a 3% margin. The `.blend` packs the images.
+
+### Verification and known upstream exclusion
+
+```powershell
+cargo build --release
+cargo test -- --skip test_seeded_extreme_argument_chains_end_valid_or_in_a_clean_error
+```
+
+The explicitly excluded test contains the pre-existing upstream seed-253 timeout,
+reproduced on stock during Phase 1. The entire named test is excluded, not just
+one seed. No core algorithm or fuzz acceptance threshold was changed. The remaining
+suite and the eight independent look-check regression tests must pass. No git push
+is part of this phase; commits remain local on `stillwater-phase2`.

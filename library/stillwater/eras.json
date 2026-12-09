@@ -1,0 +1,68 @@
+[
+  {
+    "era": "1940s",
+    "house": "H1",
+    "wada": 318,
+    "palette_hex": [
+      "7C5B34",
+      "093A36",
+      "202726"
+    ],
+    "roughness": 0.68
+  },
+  {
+    "era": "1950s",
+    "house": "H3",
+    "wada": 230,
+    "palette_hex": [
+      "BEDCCE",
+      "98C79F",
+      "FD6C3F"
+    ],
+    "roughness": 0.48
+  },
+  {
+    "era": "1960s",
+    "house": "H4",
+    "wada": 328,
+    "palette_hex": [
+      "A42D14",
+      "1A8279",
+      "F97D2D"
+    ],
+    "roughness": 0.42
+  },
+  {
+    "era": "1970s",
+    "house": "H5",
+    "wada": 310,
+    "palette_hex": [
+      "756615",
+      "E5AA74",
+      "EAE4C3"
+    ],
+    "roughness": 0.6
+  },
+  {
+    "era": "late-century",
+    "house": "H7",
+    "wada": 292,
+    "palette_hex": [
+      "F0E3AD",
+      "BFAE8F",
+      "E8B475"
+    ],
+    "roughness": 0.52
+  },
+  {
+    "era": "modern",
+    "house": "H6",
+    "wada": 139,
+    "palette_hex": [
+      "B8BABE",
+      "A1A9CD",
+      "1E1A1A"
+    ],
+    "roughness": 0.3
+  }
+]
