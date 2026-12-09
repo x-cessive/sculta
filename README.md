@@ -291,3 +291,7 @@ Contributions are welcome! Start here:
 ## License
 
 GNU General Public License v3.0 or later (`GPL-3.0-or-later`) — see [`LICENSE`](LICENSE).
+
+## Stillwater fork
+
+Locked furniture library, scene export profile, size lint and build receipts: [Stillwater guide](docs/stillwater.md).
