@@ -52,6 +52,20 @@ def source_catalogue():
     return json.loads((ROOT/'library/stillwater/house-units.json').read_text())
 
 
+def build_unit(row, path):
+    if row.get('missing'):
+        return dict(verdict='SKIPPED',unit=row,output_written=False)
+    path=pathlib.Path(path)
+    spec=path.with_suffix('.input.json');save(spec,row)
+    p=subprocess.run([str(BLENDER),'--background','--python',str(ROOT/'scripts/stillwater/phase4b_blender.py'),'--','unit',str(path),str(spec)],capture_output=True,text=True)
+    path.with_suffix('.blender.log').write_text(p.stdout+p.stderr)
+    if p.returncode or not path.exists(): raise ValueError('Blender unit export failed: '+p.stderr)
+    w=row['width_m'];h=row['height_m'];kind=row['kind']
+    locked=[w+.24,.30,h+.12] if kind=='door' else [w+.34,.38,h+.06] if kind=='window' else [w+.18,.28,h]
+    r=receipt(path,row,locked);r.update(verdict='PASS',single_opening=True)
+    save(path.with_suffix('.receipt.json'),r);return r
+
+
 def stair_check(spec):
     """Only numbers explicitly quoted in BUILD_LOG H2 day-3 stair audit."""
     height = positive(spec['floor_height_m'])
@@ -98,7 +112,7 @@ def measure_stair(path):
 
 
 def build_stair(spec, path):
-    """Generate exact tread solids; refuse to invent unrecorded rail member sizes."""
+    """Generate tread solids and source-sized stepped open-side rails."""
     stair_check(spec)  # validates even intentionally illegal numeric proofs
     n = spec['risers']; rise = spec['floor_height_m']/n
     tread = spec['tread_m']; width = spec['width_m']
@@ -116,15 +130,37 @@ def build_stair(spec, path):
         code.append(f'step_{i} = box({w},{d},{rise},z0={i*rise}) | move({x},{y},0)')
     if shape == 'L':
         code.append(f'landing = box({width},{width},{rise},z0={(split-1)*rise}) | move(0,{split*tread+width/2},0)')
+    # H2 main.gd 1030-1046: 40mm square / 0.90m balusters,
+    # 50x90mm handrail. H4 main.gd 3613: stepped flight rail technique.
+    # Extend the sourced rail cross-section along each actual tread; no invented stock.
+    for i in range(n-1):
+        if shape == 'straight' or i < split:
+            x,y,w,d=-width/2,(i+.5)*tread,.05,tread
+        else:
+            x,y,w,d=width/2+(i-split+.5)*tread,split*tread,tread,.05
+        code.append(f'rail_{i} = box({w},{d},0.09,z0={(i+1)*rise+.90-.045}) | move({x},{y},0)')
+        code.append(f'rail_baluster_{i} = box(0.04,0.04,0.90,z0={(i+1)*rise}) | move({x},{y},0)')
+    if shape == 'L':
+        code.append(f'rail_landing = box(0.05,{width},0.09,z0={split*rise+.90-.045}) | move({-width/2},{split*tread+width/2},0)')
     path = pathlib.Path(path)
     run('eval', '--strict', '--scene', '--out', path, input='\n'.join(code))
     path.with_suffix('.sculta').write_text('\n'.join(code)+'\n')
-    # No rail built, irrespective of the input flag. Never receipt a fictional railing.
-    actual = dict(spec, railing_present=False)
+    actual = dict(spec, railing_present=True, rail_source="godot/main.gd H2 1030-1046; H4 stepped rail 3613-3620")
     r = receipt(path, actual)
     r['stair_check'] = measure_stair(path)
-    r['status'] = 'PARTIAL: tread solids only; rail member dimensions unavailable'
-    r['verdict'] = 'INCOMPLETE'
+    _, parts = geometry(path)
+    members = {}
+    for name, vertices in parts.items():
+        if not name.startswith('rail'): continue
+        lo, hi = bounds({name:vertices});size=[hi[i]-lo[i] for i in range(3)]
+        locked=[.04,.04,.90] if name.startswith('rail_baluster') else sorted([.05, width if name=='rail_landing' else tread])+[.09]
+        actual_size=size if name.startswith('rail_baluster') else sorted(size[:2])+[size[2]]
+        if any(abs(a-b)>1e-5 for a,b in zip(actual_size,locked)): raise ValueError('rail member size-lock failed: '+name)
+        members[name]=dict(measured_size_m=size,locked_sorted_plan_and_height_m=locked)
+    r['rail_member_readbacks']=members
+    r['rail_member_lock_verdict']='PASS'
+    r['status'] = 'COMPLETE: treads and sourced stepped railing geometry'
+    r['verdict'] = r['stair_check']['verdict']
     save(path.with_suffix('.receipt.json'), r)
     return r
 
@@ -287,7 +323,7 @@ def main():
     elif a.command == 'unit':
         row = next((u for u in source_catalogue()['units'] if u['name'] == a.name), None)
         if row is None: raise ValueError('unknown house unit')
-        result=dict(verdict='SKIPPED',unit=row,output_written=False)
+        result=build_unit(row,a.output)
     elif a.command == 'stairs': result = build_stair(json.loads(a.input.read_text()), a.output)
     elif a.command == 'stair-lint': result = measure_stair(a.input) if a.input.suffix.lower()=='.glb' else stair_check(json.loads(a.input.read_text()))
     elif a.command == 'kit-steps': result = kit_steps(a.output)

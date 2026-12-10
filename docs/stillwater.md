@@ -378,3 +378,28 @@ reproduced on stock during Phase 1. The entire named test is excluded, not just
 one seed. No core algorithm or fuzz acceptance threshold was changed. The remaining
 suite and the eight independent look-check regression tests must pass. No git push
 is part of this phase; commits remain local on `stillwater-phase2`.
+
+### Phase 4B sourced units and railing (12/10/2026)
+
+`stillwater unit NAME OUTPUT.glb` now builds the 12 sourced single-opening
+entries from `house-units.json` using the read-only realism parts library through
+Blender. The picture-window flankers and modern fixed-window member schedules
+remain explicit skips. Whole-unit dimensions are checked independently after
+export. `scripts/stillwater/verify_phase4b.py` additionally compares every
+exported member bound with the source-built member, builds both stair shapes,
+checks rail-removal negative controls, and renders the sourced porch front.
+Run it from the repository root; acceptance artifacts go to
+`J:/ScultaFork/phase4b-evidence` and the porch PNG goes beside the report.
+Blender/reference paths follow this installation's Phase 4 defaults. The adapter
+executes the library text without importing it, avoiding reference pycache writes.
+
+Stairs include H2-sized balusters and handrail stock, arranged in the recorded
+H4 stepped-rail pattern. The existing full checker measures tread/riser/width
+and actual rail presence. This is not a guard-spacing, continuous-graspability,
+structural, or building-code certification.
+
+The synced CityGen footprint file is usable, but the study explicitly leaves
+building heights to a subsequent class schedule, and its named coarse blocks
+have no lot subdivision/footprints. Do not substitute pad elevation for shell
+height or invent a pilot's lot membership. Gingerbread also remains skipped
+until its dimensioned profiles are sourced.

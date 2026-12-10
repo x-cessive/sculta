@@ -1,23 +1,150 @@
 {
-  "source": "J:/StillwaterRealism/BUILD_LOG.md; inspected 12/9/2026",
+  "source": "Read-only synced realism records, 12/10/2026",
   "policy": "Missing locked dimensions or era pattern means SKIPPED. No prototype sizes substituted.",
   "units": [
-    {"name":"H1-classic-window","missing":["complete sash W/H/depth schedule","muntin pattern schedule"]},
-    {"name":"H1-classic-door","missing":["complete slab W/H/depth schedule"]},
-    {"name":"H2-queenanne-window","width_m":0.76,"height_m":1.68,"pattern":"muntin cross","source":"BUILD_LOG lines 1229-1231, 7816","missing":["locked sash depth and member schedule"]},
-    {"name":"H2-queenanne-front-door","width_m":0.97,"height_m":2.44,"source":"BUILD_LOG line 1229","missing":["locked slab depth"]},
-    {"name":"H3-ranch-picture-window","width_m":2.30,"pattern":"three-part picture","source":"BUILD_LOG line 1793","missing":["locked sash height and depth","member schedule"]},
-    {"name":"H3-ranch-front-door","width_m":0.91,"source":"BUILD_LOG line 1794","missing":["complete slab height/depth schedule"]},
-    {"name":"H4-split-front-door","width_m":0.91,"height_m":2.10,"source":"BUILD_LOG line 2145 (1.67 to 3.77)","missing":["locked slab depth"]},
-    {"name":"H4-split-window","missing":["complete locked sash W/H/depth schedule","muntin pattern schedule"]},
-    {"name":"H5-seventies-window","missing":["complete locked sash W/H/depth schedule","muntin pattern schedule"]},
-    {"name":"H5-seventies-door","missing":["complete slab W/H/depth schedule"]},
-    {"name":"H6-modern-window","missing":["complete locked sash W/H/depth schedule","muntin pattern schedule"]},
-    {"name":"H6-modern-door","missing":["complete slab W/H/depth schedule"]},
-    {"name":"H7-mobile-window","missing":["complete locked sash W/H/depth schedule","muntin pattern schedule"]},
-    {"name":"H7-mobile-rear-door","width_m":0.81,"height_m":1.93,"source":"BUILD_LOG furniture build 35 carry-in note","missing":["locked slab depth"]}
+    {
+      "name": "H1-classic-window",
+      "missing": [],
+      "kind": "window",
+      "width_m": 0.81,
+      "height_m": 1.37,
+      "source": "HOUSE_SPECS House 1; parts_library.py window_unit member schedule",
+      "status": "SOURCED"
+    },
+    {
+      "name": "H1-classic-door",
+      "missing": [],
+      "kind": "door",
+      "width_m": 0.914,
+      "height_m": 2.032,
+      "source": "HOUSE_SPECS House 1; parts_library.py door_unit member schedule",
+      "status": "SOURCED"
+    },
+    {
+      "name": "H2-queenanne-window",
+      "width_m": 0.76,
+      "height_m": 1.68,
+      "pattern": "muntin cross",
+      "source": "build_house_02_queenanne WIN_G; parts_library.py window_unit member schedule",
+      "missing": [],
+      "kind": "window",
+      "status": "SOURCED"
+    },
+    {
+      "name": "H2-queenanne-front-door",
+      "width_m": 0.97,
+      "height_m": 2.44,
+      "source": "build_house_02_queenanne door_unit; parts_library.py door_unit member schedule",
+      "missing": [],
+      "kind": "door",
+      "status": "SOURCED"
+    },
+    {
+      "name": "H3-ranch-picture-window",
+      "width_m": 2.3,
+      "pattern": "three-part picture",
+      "source": "BUILD_LOG line 1793",
+      "missing": [
+        "three-part centre/flanker member and track schedule"
+      ],
+      "status": "SKIPPED"
+    },
+    {
+      "name": "H3-ranch-front-door",
+      "width_m": 0.91,
+      "source": "HOUSE_SPECS House 3; parts_library.py door_unit member schedule",
+      "missing": [],
+      "kind": "door",
+      "height_m": 2.03,
+      "status": "SOURCED"
+    },
+    {
+      "name": "H4-split-front-door",
+      "width_m": 0.91,
+      "height_m": 2.1,
+      "source": "BUILD_LOG opening 1.67..3.77; parts_library.py door_unit member schedule",
+      "missing": [],
+      "kind": "door",
+      "status": "SOURCED"
+    },
+    {
+      "name": "H4-split-window",
+      "missing": [],
+      "kind": "slider",
+      "width_m": 1.52,
+      "height_m": 1.22,
+      "source": "HOUSE_SPECS House 4; parts_library.py slider_unit member schedule",
+      "status": "SOURCED"
+    },
+    {
+      "name": "H5-seventies-window",
+      "missing": [],
+      "kind": "slider",
+      "width_m": 1.52,
+      "height_m": 1.22,
+      "source": "HOUSE_SPECS House 5; universal horizontal slider; parts_library.py slider_unit member schedule",
+      "status": "SOURCED"
+    },
+    {
+      "name": "H5-seventies-door",
+      "missing": [],
+      "kind": "door",
+      "width_m": 0.914,
+      "height_m": 2.032,
+      "source": "HOUSE_SPECS universal front door; House 5 80 inch; parts_library.py door_unit member schedule",
+      "status": "SOURCED"
+    },
+    {
+      "name": "H6-modern-window",
+      "missing": [
+        "fixed modern panel member schedule and exact selected opening"
+      ],
+      "status": "SKIPPED"
+    },
+    {
+      "name": "H6-modern-door",
+      "missing": [],
+      "kind": "door",
+      "width_m": 0.91,
+      "height_m": 2.44,
+      "source": "HOUSE_SPECS universal larger modern; House 6; parts_library.py door_unit member schedule",
+      "status": "SOURCED"
+    },
+    {
+      "name": "H7-mobile-window",
+      "missing": [],
+      "kind": "slider",
+      "width_m": 0.91,
+      "height_m": 1.22,
+      "source": "HOUSE_SPECS House 7 bedroom; parts_library.py slider_unit member schedule",
+      "status": "SOURCED"
+    },
+    {
+      "name": "H7-mobile-rear-door",
+      "width_m": 0.81,
+      "height_m": 1.93,
+      "source": "HOUSE_SPECS House 7; parts_library.py door_unit member schedule",
+      "missing": [],
+      "kind": "door",
+      "status": "SOURCED"
+    }
   ],
-  "porch_skipped": ["posts: section/base/cap/height schedule missing", "rails and balusters: member/spacing/height schedule missing", "Queen Anne spandrels: dimensions missing", "Queen Anne brackets: dimensions missing", "Queen Anne turned-look posts: dimensions missing", "porch front deck: full dimensions missing"],
-  "available_kit": {"H2-front-steps":{"count":4,"rise_m":0.18,"tread_m":0.26,"width_m":1.30,"source":"BUILD_LOG lines 9148-9153"}},
-  "citygen": {"status":"BLOCKED","required":"J:/StillwaterRealism/models_test/citygen_study_20261206/footprints.geojson","reason":"directory and footprint file absent from local reference tree"}
+  "porch_skipped": [
+    "spandrel profile/span/depth",
+    "bracket profile/span/depth",
+    "turned-post radial/axial profile"
+  ],
+  "available_kit": {
+    "H2-front-steps": {
+      "count": 4,
+      "rise_m": 0.18,
+      "tread_m": 0.26,
+      "width_m": 1.3,
+      "source": "BUILD_LOG lines 9148-9153"
+    }
+  },
+  "citygen": {
+    "status": "BLOCKED",
+    "reason": "Footprints available; no numeric class-height schedule or residential block membership in study records"
+  }
 }

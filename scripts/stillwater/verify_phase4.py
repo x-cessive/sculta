@@ -58,7 +58,7 @@ def main(out):
     spec=dict(floor_height_m=3.4,risers=18,tread_m=.254,width_m=1.,railing_present=True)
     legal=stair_check(spec);illegal=stair_check(dict(spec,risers=16))
     assert legal['verdict']=='PASS' and illegal['verdict']=='FAIL'
-    save(out/'stair-contracts.json',dict(legal=legal,illegal=illegal,scope='input contract only; generated tread flights lack sourced rails'))
+    save(out/'stair-contracts.json',dict(legal=legal,illegal=illegal,scope='input contract only; Phase 4B verifies generated railing separately'))
     scene_path=out/'classic-probe/classic-pieces.json'
     if scene_path.exists():
         scene=json.loads(scene_path.read_text());r=draw_budget(scene,scene_path.parent)

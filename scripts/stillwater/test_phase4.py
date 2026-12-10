@@ -33,7 +33,8 @@ class Phase4Tests(unittest.TestCase):
     def test_skips_are_explicit(self):
         manifest=source_catalogue()
         self.assertEqual(len(manifest['units']),14)
-        self.assertTrue(all(u['missing'] for u in manifest['units']))
+        self.assertEqual(sum(bool(u['missing']) for u in manifest['units']),2)
+        self.assertTrue(all(u.get('kind') for u in manifest['units'] if not u['missing']))
         self.assertEqual(manifest['available_kit']['H2-front-steps']['count'],4)
 
     def test_synthetic_far_shell_pipeline_is_not_citygen_proof(self):
