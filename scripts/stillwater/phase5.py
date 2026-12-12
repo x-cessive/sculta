@@ -23,7 +23,7 @@ def main():
  elif a.stage=='draft':
   if a.adapter=='triposr':
    run([WORK/'phase5-venv/Scripts/python.exe',WORK/'TripoSR/run.py',image,'--device','cpu','--model-save-format','glb','--output-dir',WORK/'phase5-triposr'],'triposr-run')
-   draft.write_bytes((WORK/'phase5-triposr/0/mesh.glb').read_bytes())
+   blender('orient',WORK/'phase5-triposr/0/mesh.glb',piece,draft)
   else:
    code=(ROOT/'library/stillwater'/entry['definition']).read_text()
    code='\n'.join(line+' | scale(2, 3, 0.5) | subsurf(3, crease=true)' if ' = ' in line else line for line in code.splitlines())
