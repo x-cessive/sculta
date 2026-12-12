@@ -26,10 +26,11 @@ J:\ScultaFork\phase5-venv\Scripts\python.exe -m pip install torch --index-url ht
 J:\ScultaFork\phase5-venv\Scripts\python.exe -m pip install setuptools wheel cmake ninja scikit-build-core pybind11 maturin
 $env:PATH="J:\ScultaFork\phase5-venv\Scripts;$env:PATH"
 J:\ScultaFork\phase5-venv\Scripts\python.exe -m pip install --no-build-isolation -r J:\ScultaFork\TripoSR\requirements.txt
+J:\ScultaFork\phase5-venv\Scripts\python.exe -m pip install onnxruntime
 python scripts/stillwater/phase5.py draft --adapter triposr
 ```
 
-The adapter explicitly requests CPU and GLB. Public pretrained weights may be downloaded into the workspace cache; inference remains local. Installation/inference failures are retained, never silently treated as generated assets. Only after a real failed attempt, explicitly select:
+The adapter explicitly requests CPU and GLB. Public pretrained weights may be downloaded into the workspace cache; inference remains local. HF_HOME, TORCH_HOME, U2NET_HOME and XDG_CACHE_HOME are explicitly set inside the workspace, and implicit Hugging Face token use is disabled. Installation/inference failures are retained, never silently treated as generated assets. Only after a real failed attempt, explicitly select:
 
 ```powershell
 python scripts/stillwater/phase5.py draft --adapter stand-in

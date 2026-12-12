@@ -2,12 +2,12 @@
 import argparse, json, pathlib, subprocess, sys, os, hashlib
 ROOT=pathlib.Path(__file__).resolve().parents[2]; WORK=ROOT.parent
 BIN=ROOT/'target/release/sculta.exe'; BLENDER=pathlib.Path('J:/Programs/Blender-4.2.14/blender-4.2.14-windows-x64/blender.exe')
-ENV=os.environ.copy(); ENV.update(TEMP=str(WORK/'temp'),TMP=str(WORK/'temp'),PYTHONDONTWRITEBYTECODE='1',HF_HOME=str(WORK/'hf-cache'),TORCH_HOME=str(WORK/'torch-cache'),HF_HUB_DISABLE_IMPLICIT_TOKEN='1')
+ENV=os.environ.copy(); ENV.update(TEMP=str(WORK/'temp'),TMP=str(WORK/'temp'),PYTHONDONTWRITEBYTECODE='1',HF_HOME=str(WORK/'hf-cache'),TORCH_HOME=str(WORK/'torch-cache'),HF_HUB_DISABLE_IMPLICIT_TOKEN='1',U2NET_HOME=str(WORK/'u2net-cache'),XDG_CACHE_HOME=str(WORK/'cache'))
 def inside(p):
  p=pathlib.Path(p).resolve(); assert p.is_relative_to(WORK), 'path outside workspace'; return p
 def run(cmd,label):
- p=subprocess.run([str(x) for x in cmd],capture_output=True,text=True,env=ENV)
- (WORK/'phase5-evidence'/f'{label}.log').write_text(p.stdout+p.stderr,encoding='utf-8')
+ with (WORK/'phase5-evidence'/f'{label}.log').open('w',encoding='utf-8') as log:
+  p=subprocess.run([str(x) for x in cmd],stdout=log,stderr=subprocess.STDOUT,text=True,env=ENV)
  if p.returncode: raise RuntimeError(f'{label}: exit {p.returncode}; see retained log')
 def blender(*args): run([BLENDER,'--background','--factory-startup','--disable-autoexec','--python-exit-code','1','--python',ROOT/'scripts/stillwater/phase5_blender.py','--',*args],args[0])
 def main():
