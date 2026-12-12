@@ -160,9 +160,9 @@ fn execute(args: &[String]) -> Result<bool, String> {
         super::write_stdout_line(CATALOGUE);
         return Ok(true);
     }
-    if !matches!(args.len(), 3 | 7) || !matches!(args[0].as_str(), "build" | "lint") {
+    if !matches!(args.len(), 3 | 7) || !matches!(args[0].as_str(), "build" | "lint" | "certify") {
         return Err(
-            "usage: sculta stillwater list | build PIECE OUTPUT.glb [--era ERA --seed HOUSE-SEED] | lint PIECE INPUT.glb".into(),
+            "usage: sculta stillwater list | build PIECE OUTPUT.glb [--era ERA --seed HOUSE-SEED] | lint PIECE INPUT.glb | certify PIECE INPUT.glb".into(),
         );
     }
     let name = &args[1];
@@ -259,6 +259,16 @@ fn execute(args: &[String]) -> Result<bool, String> {
             .render_preview_scene_view(&path.with_extension("png"), 512, "quad")
             .map_err(|e| e.to_string())?;
     }
+    if args[0] == "certify" {
+        let mut preview = Scene::new();
+        let parts = preview.load_glb_parts(&args[2], Some(true))?;
+        for (name, mesh) in parts {
+            preview.set_part(name, mesh).map_err(|e| e.to_string())?;
+        }
+        preview
+            .render_preview_scene_view(&path.with_extension("png"), 512, "quad")
+            .map_err(|e| e.to_string())?;
+    }
     // Read the actual exported positions and scene transforms, never intended dimensions/accessor bounds.
     let scene = Scene::new();
     let mesh = scene.load_asset_mesh_with_opts(&args[2], Some(true))?;
@@ -266,9 +276,22 @@ fn execute(args: &[String]) -> Result<bool, String> {
     let (size_lock, grid) = verdict(inv.size, locked);
     let passed = size_lock && grid;
     let text = format!("{} {name}: measured W/D/H [{:.5}, {:.5}, {:.5}] m; locked [{:.5}, {:.5}, {:.5}] m; size_lock={size_lock} grid_0.05m={grid} tolerance={TOLERANCE} m", if passed {"PASS"} else {"FAIL"}, inv.size[0],inv.size[1],inv.size[2],locked[0],locked[1],locked[2]);
-    if build {
+    if build || args[0] == "certify" {
         let bytes = std::fs::read(path).map_err(|e| e.to_string())?;
-        let receipt = json!({"schema_version":2,"era":era_name,"house_seed":seed,"colour_roll":roll,"uv_target_px_per_m":512,"uv_reference_resolution":1024,"uv_tolerance_fraction":0.01,"profile":"stillwater","piece_name":name,"glb_file":path.file_name().and_then(|n| n.to_str()),"sha256":format!("{:x}",Sha256::digest(&bytes)),"byte_size":bytes.len(),"triangle_count":inv.tris,"axis_order":"width,depth,height (Sculta Z-up)","unit":"m","bounding_box_m":{"min":inv.bbox_min,"max":inv.bbox_max,"size":inv.size},"locked_size_m":locked,"tolerance_m":TOLERANCE,"grid_m":0.05,"size_lock_verdict":if passed {"PASS"} else {"FAIL"},"size_match":size_lock,"on_grid":grid,"catalogue_source":entry["source"]});
+        let mut receipt = json!({"certified_existing_asset":args[0] == "certify","schema_version":2,"era":era_name,"house_seed":seed,"colour_roll":roll,"uv_target_px_per_m":512,"uv_reference_resolution":1024,"uv_tolerance_fraction":0.01,"profile":"stillwater","piece_name":name,"glb_file":path.file_name().and_then(|n| n.to_str()),"sha256":format!("{:x}",Sha256::digest(&bytes)),"byte_size":bytes.len(),"triangle_count":inv.tris,"axis_order":"width,depth,height (Sculta Z-up)","unit":"m","bounding_box_m":{"min":inv.bbox_min,"max":inv.bbox_max,"size":inv.size},"locked_size_m":locked,"tolerance_m":TOLERANCE,"grid_m":0.05,"size_lock_verdict":if passed {"PASS"} else {"FAIL"},"size_match":size_lock,"on_grid":grid,"catalogue_source":entry["source"]});
+        if args[0] == "certify" {
+            for key in [
+                "era",
+                "house_seed",
+                "colour_roll",
+                "uv_target_px_per_m",
+                "uv_reference_resolution",
+                "uv_tolerance_fraction",
+            ] {
+                receipt.as_object_mut().ok_or("receipt object")?.remove(key);
+            }
+            receipt["schema_version"] = json!(1);
+        }
         std::fs::write(
             path.with_extension("receipt.json"),
             serde_json::to_string_pretty(&receipt).map_err(|e| e.to_string())? + "\n",

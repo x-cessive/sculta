@@ -33,6 +33,25 @@ fn library_build_receipt_and_off_lock_exit() {
         .output()
         .expect("lint");
     assert!(good.status.success());
+    let certified = Command::new(bin)
+        .args(["stillwater", "certify", "dresser"])
+        .arg(&path)
+        .output()
+        .expect("certify");
+    assert!(certified.status.success(), "{:?}", certified);
+    assert_eq!(fs::read(&path).expect("unchanged GLB"), bytes);
+    let geometry_receipt: serde_json::Value = serde_json::from_slice(
+        &fs::read(path.with_extension("receipt.json")).expect("geometry receipt"),
+    )
+    .expect("JSON");
+    assert_eq!(geometry_receipt["schema_version"], 1);
+    assert_eq!(
+        geometry_receipt["sha256"],
+        format!("{:x}", Sha256::digest(&bytes))
+    );
+    assert_eq!(geometry_receipt["certified_existing_asset"], true);
+    assert!(geometry_receipt.get("uv_target_px_per_m").is_none());
+    assert!(geometry_receipt.get("colour_roll").is_none());
     let mut scene = Scene::new();
     eval_script_typed(
         &mut scene,

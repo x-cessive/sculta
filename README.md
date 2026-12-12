@@ -295,3 +295,5 @@ GNU General Public License v3.0 or later (`GPL-3.0-or-later`) — see [`LICENSE`
 ## Stillwater fork
 
 Locked furniture library, six era looks, seeded colours, metric UV density, material contract, Materialize/Blender proof stage, size lint and build receipts: [Stillwater guide](docs/stillwater.md).
+
+Local Stillwater image intake adapters: [Phase 5 chain](docs/phase5.md).
