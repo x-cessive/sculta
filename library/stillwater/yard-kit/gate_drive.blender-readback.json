@@ -1,0 +1,33 @@
+{
+  "piece": "gate_drive",
+  "sha256": "7dcfac00485a4ae9b6f7aaff34e0f48d2098d43e6d766e7a487877c9cf3e509b",
+  "measured_size_z_up_m": [
+    3.660001754760742,
+    0.09850000217556953,
+    1.8300000429153442
+  ],
+  "checks": {
+    "axis_0": true,
+    "axis_2": true
+  },
+  "passed": true,
+  "triangles": 384,
+  "mesh_nodes": 32,
+  "surfaces": 32,
+  "measure_method": "fresh Blender GLB import, transformed mesh bounds",
+  "preview_camera": {
+    "position": [
+      3.073697805404663,
+      -5.113081455230713,
+      1.600000023841858
+    ],
+    "target": [
+      -9.5367431640625e-07,
+      0.009749999269843102,
+      0.9150000214576721
+    ],
+    "eye_height_m": 1.6,
+    "minimum_margin": 0.115509033203125,
+    "purpose": "kit inspection only; not H3 yard photo gate"
+  }
+}

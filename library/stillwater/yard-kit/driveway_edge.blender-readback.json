@@ -1,0 +1,33 @@
+{
+  "piece": "driveway_edge",
+  "sha256": "966accbc0090021c3348891cd3cdb3e644f177a4d55947e1cafdeeb2adf2ec61",
+  "measured_size_z_up_m": [
+    1.0,
+    0.30000001192092896,
+    0.03999999910593033
+  ],
+  "checks": {
+    "axis_0": true,
+    "axis_1": true
+  },
+  "passed": true,
+  "triangles": 24,
+  "mesh_nodes": 2,
+  "surfaces": 2,
+  "measure_method": "fresh Blender GLB import, transformed mesh bounds",
+  "preview_camera": {
+    "position": [
+      0.7200000286102295,
+      -1.2000000476837158,
+      1.600000023841858
+    ],
+    "target": [
+      0.0,
+      0.0,
+      0.019999999552965164
+    ],
+    "eye_height_m": 1.6,
+    "minimum_margin": 0.1929948925971985,
+    "purpose": "kit inspection only; not H3 yard photo gate"
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "piece": "gate_drive",
+  "code": "F7",
+  "route": "Sculta native eval strict",
+  "era": "E3",
+  "seed": 2900299969,
+  "source": "YARD_KIT.md",
+  "locked_axes_z_up_m": {
+    "0": 3.66,
+    "2": 1.83
+  },
+  "measured_size_z_up_m": [
+    3.6600013971328735,
+    0.09850000217556953,
+    1.8300000429153442
+  ],
+  "tolerance_m": 1e-05,
+  "size_lock": "PASS",
+  "sha256": "7dcfac00485a4ae9b6f7aaff34e0f48d2098d43e6d766e7a487877c9cf3e509b",
+  "build_exit": 0,
+  "extra_gate": null,
+  "independent_blender_readback": {
+    "piece": "gate_drive",
+    "sha256": "7dcfac00485a4ae9b6f7aaff34e0f48d2098d43e6d766e7a487877c9cf3e509b",
+    "measured_size_z_up_m": [
+      3.660001754760742,
+      0.09850000217556953,
+      1.8300000429153442
+    ],
+    "checks": {
+      "axis_0": true,
+      "axis_2": true
+    },
+    "passed": true,
+    "triangles": 384,
+    "mesh_nodes": 32,
+    "surfaces": 32,
+    "measure_method": "fresh Blender GLB import, transformed mesh bounds",
+    "preview_camera": {
+      "position": [
+        3.073697805404663,
+        -5.113081455230713,
+        1.600000023841858
+      ],
+      "target": [
+        -9.5367431640625e-07,
+        0.009749999269843102,
+        0.9150000214576721
+      ],
+      "eye_height_m": 1.6,
+      "minimum_margin": 0.115509033203125,
+      "purpose": "kit inspection only; not H3 yard photo gate"
+    }
+  },
+  "engine_readback": {
+    "append_exit": 0,
+    "counts": {
+      "mesh_nodes": 32,
+      "surfaces": 32,
+      "triangles": 384
+    },
+    "expected_triangles": 384.0,
+    "passed": true,
+    "piece": "gate_drive"
+  },
+  "status": "piece geometry gates PASS; assembled pilot acceptance pending",
+  "generator_sha256": "7b4cf71d7d8ff822d35764cf0a5d4f889d06bc67f930da9ad197bfa2cfab493a"
+}

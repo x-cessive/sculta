@@ -1,0 +1,71 @@
+{
+  "agent": "codex",
+  "role": "builder",
+  "source": "H3 yard pilot Round 2",
+  "native_cli_registration": false,
+  "pieces": [
+    {
+      "code": "H3p",
+      "piece": "driveway_edge",
+      "glb": "J:\\ScultaFork\\repo\\library\\stillwater\\yard-kit\\driveway_edge.glb",
+      "receipt": "J:\\ScultaFork\\repo\\library\\stillwater\\yard-kit\\driveway_edge.receipt.json",
+      "sha256": "966accbc0090021c3348891cd3cdb3e644f177a4d55947e1cafdeeb2adf2ec61",
+      "triangles": 24,
+      "status": "geometry gated; yard acceptance pending"
+    },
+    {
+      "code": "F2",
+      "piece": "fence_privacy_bay",
+      "glb": "J:\\ScultaFork\\repo\\library\\stillwater\\yard-kit\\fence_privacy_bay.glb",
+      "receipt": "J:\\ScultaFork\\repo\\library\\stillwater\\yard-kit\\fence_privacy_bay.receipt.json",
+      "sha256": "e321ee14d1a0a62b10b8267aba05f020eb8916855bf8eb5590ead4b568f40b03",
+      "triangles": 300,
+      "status": "geometry gated; yard acceptance pending"
+    },
+    {
+      "code": "F4",
+      "piece": "fence_splitrail_bay",
+      "glb": "J:\\ScultaFork\\repo\\library\\stillwater\\yard-kit\\fence_splitrail_bay.glb",
+      "receipt": "J:\\ScultaFork\\repo\\library\\stillwater\\yard-kit\\fence_splitrail_bay.receipt.json",
+      "sha256": "d99df867d33f12e9a6606a146ccc144af220f3912bc9ccce1df3b0b02739eef9",
+      "triangles": 48,
+      "status": "geometry gated; yard acceptance pending"
+    },
+    {
+      "code": "P4",
+      "piece": "garden_bed",
+      "glb": "J:\\ScultaFork\\repo\\library\\stillwater\\yard-kit\\garden_bed.glb",
+      "receipt": "J:\\ScultaFork\\repo\\library\\stillwater\\yard-kit\\garden_bed.receipt.json",
+      "sha256": "48eb75f0148ec7d494154ad2f6d9edf8ea629b5b227992ecdb06c64a58c53c40",
+      "triangles": 60,
+      "status": "geometry gated; yard acceptance pending"
+    },
+    {
+      "code": "F7",
+      "piece": "gate_drive",
+      "glb": "J:\\ScultaFork\\repo\\library\\stillwater\\yard-kit\\gate_drive.glb",
+      "receipt": "J:\\ScultaFork\\repo\\library\\stillwater\\yard-kit\\gate_drive.receipt.json",
+      "sha256": "7dcfac00485a4ae9b6f7aaff34e0f48d2098d43e6d766e7a487877c9cf3e509b",
+      "triangles": 384,
+      "status": "geometry gated; yard acceptance pending"
+    },
+    {
+      "code": "P1",
+      "piece": "mailbox_post",
+      "glb": "J:\\ScultaFork\\repo\\library\\stillwater\\yard-kit\\mailbox_post.glb",
+      "receipt": "J:\\ScultaFork\\repo\\library\\stillwater\\yard-kit\\mailbox_post.receipt.json",
+      "sha256": "a003a067420962b921b57537ac3db1be58cb79f458cbd86926270b6d558e7222",
+      "triangles": 92,
+      "status": "geometry gated; yard acceptance pending"
+    },
+    {
+      "code": "H1p",
+      "piece": "walkway_slab",
+      "glb": "J:\\ScultaFork\\repo\\library\\stillwater\\yard-kit\\walkway_slab.glb",
+      "receipt": "J:\\ScultaFork\\repo\\library\\stillwater\\yard-kit\\walkway_slab.receipt.json",
+      "sha256": "3a5ec612cea14a09f9c44682b2205a34998685b08f86f4d70236d9a5404d5ded",
+      "triangles": 64,
+      "status": "geometry gated; yard acceptance pending"
+    }
+  ]
+}

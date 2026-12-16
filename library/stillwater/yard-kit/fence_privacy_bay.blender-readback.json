@@ -1,0 +1,33 @@
+{
+  "piece": "fence_privacy_bay",
+  "sha256": "e321ee14d1a0a62b10b8267aba05f020eb8916855bf8eb5590ead4b568f40b03",
+  "measured_size_z_up_m": [
+    1.830000102519989,
+    0.14600000530481339,
+    1.8300000429153442
+  ],
+  "checks": {
+    "axis_0": true,
+    "axis_2": true
+  },
+  "passed": true,
+  "triangles": 300,
+  "mesh_nodes": 17,
+  "surfaces": 17,
+  "measure_method": "fresh Blender GLB import, transformed mesh bounds",
+  "preview_camera": {
+    "position": [
+      1.6597965955734253,
+      -2.7568275928497314,
+      1.600000023841858
+    ],
+    "target": [
+      2.9802322387695312e-08,
+      0.00950000062584877,
+      0.9150000214576721
+    ],
+    "eye_height_m": 1.6,
+    "minimum_margin": 0.08613517135381699,
+    "purpose": "kit inspection only; not H3 yard photo gate"
+  }
+}

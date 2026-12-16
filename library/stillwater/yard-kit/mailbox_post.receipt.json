@@ -1,0 +1,66 @@
+{
+  "piece": "mailbox_post",
+  "code": "P1",
+  "route": "Sculta native eval strict",
+  "era": "E3",
+  "seed": 2900299969,
+  "source": "YARD_KIT.md",
+  "locked_axes_z_up_m": {},
+  "measured_size_z_up_m": [
+    0.550000011920929,
+    0.2800000011920929,
+    1.2699999809265137
+  ],
+  "tolerance_m": 1e-05,
+  "size_lock": "PASS",
+  "sha256": "a003a067420962b921b57537ac3db1be58cb79f458cbd86926270b6d558e7222",
+  "build_exit": 0,
+  "extra_gate": "P1 box/post dimensions and mounting height require Blender component read-back",
+  "independent_blender_readback": {
+    "piece": "mailbox_post",
+    "sha256": "a003a067420962b921b57537ac3db1be58cb79f458cbd86926270b6d558e7222",
+    "measured_size_z_up_m": [
+      0.550000011920929,
+      0.2800000011920929,
+      1.2699999809265137
+    ],
+    "checks": {
+      "mailbox_dimensions": true,
+      "mailbox_bottom_1.02_to_1.12": true,
+      "post_89mm": true
+    },
+    "passed": true,
+    "triangles": 92,
+    "mesh_nodes": 3,
+    "surfaces": 3,
+    "measure_method": "fresh Blender GLB import, transformed mesh bounds",
+    "preview_camera": {
+      "position": [
+        0.9875519871711731,
+        -1.675920009613037,
+        1.600000023841858
+      ],
+      "target": [
+        0.0,
+        -0.030000001192092896,
+        0.6349999904632568
+      ],
+      "eye_height_m": 1.6,
+      "minimum_margin": 0.10687762498855591,
+      "purpose": "kit inspection only; not H3 yard photo gate"
+    }
+  },
+  "engine_readback": {
+    "append_exit": 0,
+    "counts": {
+      "mesh_nodes": 3,
+      "surfaces": 3,
+      "triangles": 92
+    },
+    "expected_triangles": 92.0,
+    "passed": true,
+    "piece": "mailbox_post"
+  },
+  "status": "piece geometry gates PASS; assembled pilot acceptance pending",
+  "generator_sha256": "7b4cf71d7d8ff822d35764cf0a5d4f889d06bc67f930da9ad197bfa2cfab493a"
+}

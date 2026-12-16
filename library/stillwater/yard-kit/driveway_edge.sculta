@@ -1,0 +1,3 @@
+units("m")
+apron = box(1,0.12,0.04, at=(0,-0.09,0.02)) | mat("yard_paint", color=(0.57, 0.57, 0.54), roughness=0.9)
+shoulder = box(1,0.18,0.035, at=(0,0.06,0.0175)) | mat("yard_paint", color=(0.49, 0.46, 0.4), roughness=0.9)

@@ -1,0 +1,2 @@
+units("m")
+slab = box(1.22,1.22,.10,z0=0) | cut(box(1.23,.008,.012,at=(0,.59,.10))) | cut(box(.008,1.23,.012,at=(.59,0,.10))) | mat("yard_concrete",color=(.57,.57,.54),roughness=.95)

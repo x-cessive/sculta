@@ -1,0 +1,5 @@
+units("m")
+post0 = box(0.14,0.14,0.85, at=(-1.605,0,0.425)) | mat("yard_paint", color=(0.48, 0.35, 0.23), roughness=0.9)
+post1 = box(0.14,0.14,0.85, at=(1.605,0,0.425)) | mat("yard_paint", color=(0.48, 0.35, 0.23), roughness=0.9)
+rail0 = box(3.21,0.09,0.11, at=(0,0,0.305)) | mat("yard_paint", color=(0.48, 0.35, 0.23), roughness=0.9)
+rail1 = box(3.21,0.09,0.11, at=(0,0,0.655)) | mat("yard_paint", color=(0.48, 0.35, 0.23), roughness=0.9)
